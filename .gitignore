@@ -1,0 +1,52 @@
+# ============================================================
+# .gitignore for cookiecutter-django-auth-kit
+# ============================================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# ---------- Virtual Environments ----------
+venv/
+.venv/
+env/
+ENV/
+
+# ---------- IDE / Editor ----------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---------- Environment Variables ----------
+.env
+*.env.local
+
+# ---------- Django ----------
+db.sqlite3
+db.sqlite3-journal
+*.log
+staticfiles/
+media/
+
+# ---------- Docker ----------
+postgres_data/
+
+# ---------- Testing / CI ----------
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ---------- OS ----------
+Desktop.ini
+ehthumbs.db

@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "{{ cookiecutter.project_slug }}"
+version = "0.1.0"
+description = "{{ cookiecutter.description }}"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [
+    {name = "{{ cookiecutter.author_name }}", email = "{{ cookiecutter.email }}"},
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Framework :: Django :: 4.2",
+    "Framework :: Django :: 5.0",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Session",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "Django>=4.2",
+    "djangorestframework>=3.14",
+    "upstash-redis>=1.0.0",
+    "PyJWT>=2.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/{{ cookiecutter.author_name }}/{{ cookiecutter.project_slug }}"
+Repository = "https://github.com/{{ cookiecutter.author_name }}/{{ cookiecutter.project_slug }}"
+
+[tool.setuptools.packages.find]
+include = ["auth_kit*"]

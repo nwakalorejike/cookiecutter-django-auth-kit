@@ -1,0 +1,74 @@
+# ============================================================
+# CI: Generate & validate the Cookiecutter template
+# Runs on every push / PR to main
+# ============================================================
+
+name: Test Cookiecutter Template
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-template:
+    runs-on: ubuntu-latest
+
+    env:
+      # Name used to generate the test project (must be a clean slug)
+      PROJECT_NAME: test_project
+
+    steps:
+      # ---- 1. Checkout the repository ----
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ---- 2. Set up Python 3.12 ----
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # ---- 3. Install CI dependencies ----
+      - name: Install cookiecutter & pytest
+        run: pip install cookiecutter pytest
+
+      # ---- 4. Generate the template (non-interactive) ----
+      - name: Generate project from template
+        run: |
+          cookiecutter . --no-input \
+            project_name="${PROJECT_NAME}" \
+            author_name="CI Bot" \
+            email="ci@example.com" \
+            upstash_redis_url="https://fake.upstash.io" \
+            upstash_redis_token="fake-token"
+
+      # ---- 5. Verify the generated directory exists ----
+      - name: Verify generated directory exists
+        run: |
+          if [ ! -d "${PROJECT_NAME}" ]; then
+            echo "::error::Generated directory '${PROJECT_NAME}' not found!"
+            exit 1
+          fi
+          echo "✅ Directory '${PROJECT_NAME}' exists."
+          ls -la "${PROJECT_NAME}"
+
+      # ---- 6. Install generated project requirements ----
+      - name: Install project requirements
+        working-directory: ${{ env.PROJECT_NAME }}
+        run: pip install -r config/requirements.txt
+
+      # ---- 7. Run Django system check ----
+      - name: Run Django system check
+        working-directory: ${{ env.PROJECT_NAME }}
+        env:
+          DJANGO_SETTINGS_MODULE: config.settings
+          SECRET_KEY: ci-test-secret-key-not-for-production
+          DEBUG: "True"
+        run: python manage.py check --fail-level WARNING
+
+      # ---- 8. Clean up generated project ----
+      - name: Clean up test project
+        if: always()
+        run: rm -rf "${PROJECT_NAME}"

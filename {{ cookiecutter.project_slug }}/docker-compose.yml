@@ -1,0 +1,40 @@
+# ============================================================
+# docker-compose.yml for {{ cookiecutter.project_name }}
+# Services: web (Django + Gunicorn) · db (PostgreSQL 16)
+# ============================================================
+
+version: "3.9"
+
+services:
+  # ---- PostgreSQL ----
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: "{{ cookiecutter.project_slug }}"
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  # ---- Django / Gunicorn ----
+  web:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      # Database – points at the 'db' service
+      DATABASE_URL: "postgres://postgres:postgres@db:5432/{{ cookiecutter.project_slug }}"
+      # Upstash Redis – forwarded from the host .env file
+      UPSTASH_REDIS_REST_URL: "${UPSTASH_REDIS_REST_URL}"
+      UPSTASH_REDIS_REST_TOKEN: "${UPSTASH_REDIS_REST_TOKEN}"
+
+volumes:
+  postgres_data:
