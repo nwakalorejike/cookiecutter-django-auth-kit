@@ -1,8 +1,8 @@
 {
     "project_name": "JWT Auth Django Package ",
     "project_slug": "{{ cookiecutter.project_name.lower().replace(' ', '_').replace('-', '_') }}",
-    "author_name": "Ejike Divine",
-    "email": "divinenwakalor80@gmail.com",
+    "author_name": "Your Name",
+    "email": "youremail@example.com",
     "description": "A Django project with JWT authentication, OTP-based password reset, and Upstash Redis integration.",
     "upstash_redis_url": "https://your-instance.upstash.io",
     "upstash_redis_token": "your-upstash-rest-token"

@@ -113,8 +113,8 @@ You will be prompted for:
 | Prompt | Description | Default |
 |--------|-------------|---------|
 | `project_name` | Human-readable project name | `JWT Auth Django Package` |
-| `author_name` | Your name | `Ejike Divine` |
-| `email` | Contact email | `divinenwakalor80@gmail.com` |
+| `author_name` | Your name | `Your Name` |
+| `email` | Contact email | `youremail@example.com` |
 | `upstash_redis_url` | Your Upstash REST endpoint | `https://your-instance.upstash.io` |
 | `upstash_redis_token` | Your Upstash REST token | `your-upstash-rest-token` |
 
